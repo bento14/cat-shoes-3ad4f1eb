@@ -27,6 +27,8 @@ OUTPUT_PATH = "/output/entry.txt"
 def check_gate(line: str) -> None:
     assert 1 <= len(line) <= 159, len(line)
     assert line.strip() and "\n" not in line
+    # Finisher second pass: no leading/trailing space may pad the excuse.
+    assert line == line.strip()
 
 
 def main() -> None:
